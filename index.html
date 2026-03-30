@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Dubai Car World</title>
+
+  <style>
+    body {
+      font-family: Arial;
+      background: #000;
+      color: white;
+      text-align: center;
+    }
+
+    h1 {
+      margin-top: 20px;
+      color: red;
+    }
+
+    h2 {
+      margin-top: 30px;
+    }
+
+    .services-container {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 20px;
+      margin-top: 30px;
+    }
+
+    .service-card {
+      padding: 20px 30px;
+      background: #111;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .service-card:hover {
+      background: red;
+    }
+
+    .form-popup {
+      display: none;
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      background: white;
+      color: black;
+      padding: 20px;
+      border-radius: 10px;
+      width: 300px;
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+
+    .form-container input,
+    .form-container textarea {
+      width: 100%;
+      margin: 8px 0;
+      padding: 8px;
+    }
+
+    .form-container button {
+      margin-top: 10px;
+      padding: 10px;
+      width: 100%;
+      cursor: pointer;
+    }
+  </style>
+
+</head>
+
+<body>
+
+  <!-- ✅ SHOP NAME -->
+  <h1>Dubai Car World</h1>
+
+  <h2>Our Services</h2>
+
+  <div class="services-container">
+
+    <div class="service-card" onclick="openForm('Car Denting')">Car Denting</div>
+    <div class="service-card" onclick="openForm('Car Painting')">Car Painting</div>
+    <div class="service-card" onclick="openForm('Rubbing Polishing & Color Correction')">Rubbing Polishing & Color Correction</div>
+    <div class="service-card" onclick="openForm('Full Body Paint')">Full Body Paint</div>
+    <div class="service-card" onclick="openForm('Body Kit Upgrade')">Body Kit Upgrade</div>
+
+  </div>
+
+  <!-- ✅ FULL FORM -->
+  <div id="formPopup" class="form-popup">
+    <form class="form-container" onsubmit="sendWhatsApp(); return false;">      
+      <h3 id="serviceTitle"></h3>
+
+      <!-- Customer Details -->
+      <input type="text" placeholder="Customer Name" required>
+      <input type="tel" placeholder="Mobile Number" required>
+
+      <!-- Car Details -->
+      <input type="text" placeholder="Car Maker (e.g. Honda)" required>
+      <input type="text" placeholder="Car Model (e.g. City)" required>
+      <input type="text" placeholder="Car Variant (e.g. ZX)" required>
+      <input type="number" placeholder="Car Year (e.g. 2020)" required>
+
+      <!-- Requirement -->
+      <textarea placeholder="Describe your requirement"></textarea>
+
+      <button type="submit">Submit</button>
+      <button type="button" onclick="closeForm()">Close</button>
+
+    </form>
+  </div>
+
+  <script>
+    function openForm(serviceName) {
+      document.getElementById("formPopup").style.display = "block";
+      document.getElementById("serviceTitle").innerText = serviceName;
+    }
+
+    function closeForm() {
+      document.getElementById("formPopup").style.display = "none";
+    }
+  </script>
+<script>
+function sendWhatsApp() {
+  let name = document.querySelector('input[placeholder="Customer Name"]').value;
+  let phone = document.querySelector('input[placeholder="Mobile Number"]').value;
+  let maker = document.querySelector('input[placeholder*="Car Maker"]').value;
+  let model = document.querySelector('input[placeholder*="Car Model"]').value;
+  let variant = document.querySelector('input[placeholder*="Variant"]').value;
+  let year = document.querySelector('input[placeholder*="Year"]').value;
+  let req = document.querySelector('textarea').value;
+  let service = document.getElementById("serviceTitle").innerText;
+
+  let msg = `New Service Request:%0A
+Service: ${service}%0A
+Name: ${name}%0A
+Phone: ${phone}%0A
+Car: ${maker} ${model}%0A
+Variant: ${variant}%0A
+Year: ${year}%0A
+Requirement: ${req}`;
+
+  let yourNumber = "919109530024"; // 
+
+  window.open(`https://wa.me/${919109530024}?text=${msg}`, "_blank");
+}
+</script>
+</body>
+</html>
